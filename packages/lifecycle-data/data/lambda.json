@@ -1,0 +1,485 @@
+{
+  "datasetVersion": "2026-11-20",
+  "records": [
+    {
+      "product": "lambda",
+      "cycle": "nodejs26.x",
+      "standardSupportEnd": "2029-04-30",
+      "blockCreate": "2029-06-01",
+      "blockUpdate": "2029-07-01",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "nodejs24.x",
+      "standardSupportEnd": "2028-04-30",
+      "blockCreate": "2028-06-01",
+      "blockUpdate": "2028-07-01",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "nodejs22.x",
+      "standardSupportEnd": "2027-05-30",
+      "blockCreate": "2027-07-29",
+      "blockUpdate": "2027-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "python3.15",
+      "standardSupportEnd": "2029-06-30",
+      "blockCreate": "2029-07-31",
+      "blockUpdate": "2029-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "python3.14",
+      "standardSupportEnd": "2029-06-30",
+      "blockCreate": "2029-07-31",
+      "blockUpdate": "2029-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "python3.13",
+      "standardSupportEnd": "2029-06-30",
+      "blockCreate": "2029-07-31",
+      "blockUpdate": "2029-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "python3.12",
+      "standardSupportEnd": "2028-10-31",
+      "blockCreate": "2028-11-30",
+      "blockUpdate": "2029-01-10",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "python3.11",
+      "standardSupportEnd": "2027-06-30",
+      "blockCreate": "2027-07-29",
+      "blockUpdate": "2027-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "java25",
+      "standardSupportEnd": "2029-06-30",
+      "blockCreate": "2029-07-31",
+      "blockUpdate": "2029-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "java21",
+      "standardSupportEnd": "2029-06-30",
+      "blockCreate": "2029-07-31",
+      "blockUpdate": "2029-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "java17.al2023",
+      "standardSupportEnd": "2029-06-30",
+      "blockCreate": "2029-07-31",
+      "blockUpdate": "2029-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "java11.al2023",
+      "standardSupportEnd": "2029-06-30",
+      "blockCreate": "2029-07-31",
+      "blockUpdate": "2029-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "java8.al2023",
+      "standardSupportEnd": "2029-06-30",
+      "blockCreate": "2029-07-31",
+      "blockUpdate": "2029-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "java17",
+      "standardSupportEnd": "2027-06-30",
+      "blockCreate": "2027-07-29",
+      "blockUpdate": "2027-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "java11",
+      "standardSupportEnd": "2027-06-30",
+      "blockCreate": "2027-07-29",
+      "blockUpdate": "2027-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "java8.al2",
+      "standardSupportEnd": "2027-06-30",
+      "blockCreate": "2027-07-29",
+      "blockUpdate": "2027-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "dotnet10",
+      "standardSupportEnd": "2028-11-14",
+      "blockCreate": "2028-12-14",
+      "blockUpdate": "2029-01-15",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "ruby4.0",
+      "standardSupportEnd": "2029-03-31",
+      "blockCreate": "2029-04-30",
+      "blockUpdate": "2029-05-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "ruby3.4",
+      "standardSupportEnd": "2028-03-31",
+      "blockCreate": "2028-04-30",
+      "blockUpdate": "2028-05-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "ruby3.3",
+      "standardSupportEnd": "2027-03-31",
+      "blockCreate": "2027-07-29",
+      "blockUpdate": "2027-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "provided.al2023",
+      "standardSupportEnd": "2029-06-30",
+      "blockCreate": "2029-07-31",
+      "blockUpdate": "2029-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "dotnet8",
+      "standardSupportEnd": "2026-11-10",
+      "blockCreate": "2027-07-29",
+      "blockUpdate": "2027-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "dotnet9",
+      "standardSupportEnd": "2026-11-10",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "python3.10",
+      "standardSupportEnd": "2026-10-31",
+      "blockCreate": "2027-07-29",
+      "blockUpdate": "2027-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "provided.al2",
+      "standardSupportEnd": "2026-07-31",
+      "blockCreate": "2027-07-29",
+      "blockUpdate": "2027-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "nodejs20.x",
+      "standardSupportEnd": "2026-04-30",
+      "blockCreate": "2027-07-29",
+      "blockUpdate": "2027-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "ruby3.2",
+      "standardSupportEnd": "2026-03-31",
+      "blockCreate": "2027-07-29",
+      "blockUpdate": "2027-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "python3.9",
+      "standardSupportEnd": "2025-12-15",
+      "blockCreate": "2027-07-29",
+      "blockUpdate": "2027-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "nodejs18.x",
+      "standardSupportEnd": "2025-09-01",
+      "blockCreate": "2027-07-29",
+      "blockUpdate": "2027-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "dotnet6",
+      "standardSupportEnd": "2024-12-20",
+      "blockCreate": "2027-07-29",
+      "blockUpdate": "2027-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "python3.8",
+      "standardSupportEnd": "2024-10-14",
+      "blockCreate": "2027-07-29",
+      "blockUpdate": "2027-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "nodejs16.x",
+      "standardSupportEnd": "2024-06-12",
+      "blockCreate": "2027-07-29",
+      "blockUpdate": "2027-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "dotnet7",
+      "standardSupportEnd": "2024-05-14",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "java8",
+      "standardSupportEnd": "2024-01-08",
+      "blockCreate": "2024-02-08",
+      "blockUpdate": "2027-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "go1.x",
+      "standardSupportEnd": "2024-01-08",
+      "blockCreate": "2024-02-08",
+      "blockUpdate": "2027-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "provided",
+      "standardSupportEnd": "2024-01-08",
+      "blockCreate": "2024-02-08",
+      "blockUpdate": "2027-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "ruby2.7",
+      "standardSupportEnd": "2023-12-07",
+      "blockCreate": "2024-01-09",
+      "blockUpdate": "2027-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "nodejs14.x",
+      "standardSupportEnd": "2023-12-04",
+      "blockCreate": "2024-01-09",
+      "blockUpdate": "2027-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "python3.7",
+      "standardSupportEnd": "2023-12-04",
+      "blockCreate": "2024-01-09",
+      "blockUpdate": "2027-08-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "dotnetcore3.1",
+      "standardSupportEnd": "2023-04-03",
+      "blockCreate": "2023-04-03",
+      "blockUpdate": "2023-05-03",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "nodejs12.x",
+      "standardSupportEnd": "2023-03-31",
+      "blockCreate": "2023-03-31",
+      "blockUpdate": "2023-04-30",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "python3.6",
+      "standardSupportEnd": "2022-07-18",
+      "blockCreate": "2022-07-18",
+      "blockUpdate": "2022-08-29",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "dotnet5.0",
+      "standardSupportEnd": "2022-05-10",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "dotnetcore2.1",
+      "standardSupportEnd": "2022-01-05",
+      "blockCreate": "2022-01-05",
+      "blockUpdate": "2022-04-13",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "nodejs10.x",
+      "standardSupportEnd": "2021-07-30",
+      "blockCreate": "2021-07-30",
+      "blockUpdate": "2022-02-14",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "ruby2.5",
+      "standardSupportEnd": "2021-07-30",
+      "blockCreate": "2021-07-30",
+      "blockUpdate": "2022-03-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "python2.7",
+      "standardSupportEnd": "2021-07-15",
+      "blockCreate": "2021-07-15",
+      "blockUpdate": "2022-05-30",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "nodejs8.10",
+      "standardSupportEnd": "2020-03-06",
+      "blockCreate": "2020-02-04",
+      "blockUpdate": "2020-03-06",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "nodejs4.3",
+      "standardSupportEnd": "2020-03-05",
+      "blockCreate": "2020-02-03",
+      "blockUpdate": "2020-03-05",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "nodejs4.3-edge",
+      "standardSupportEnd": "2020-03-05",
+      "blockCreate": "2019-03-31",
+      "blockUpdate": "2019-04-30",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "nodejs6.10",
+      "standardSupportEnd": "2019-08-12",
+      "blockCreate": "2019-07-12",
+      "blockUpdate": "2019-08-12",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "dotnetcore1.0",
+      "standardSupportEnd": "2019-06-27",
+      "blockCreate": "2019-06-30",
+      "blockUpdate": "2019-07-30",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "dotnetcore2.0",
+      "standardSupportEnd": "2019-05-30",
+      "blockCreate": "2019-04-30",
+      "blockUpdate": "2019-05-30",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "lambda",
+      "cycle": "nodejs",
+      "standardSupportEnd": "2016-08-30",
+      "blockCreate": "2016-09-30",
+      "blockUpdate": "2016-10-31",
+      "sourceUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
+      "verifiedAt": "2026-11-20"
+    }
+  ]
+}

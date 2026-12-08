@@ -1,0 +1,19 @@
+{
+  "name": "@expiry-radar/core",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "vitest": "^5.0.4"
+  },
+  "dependencies": {
+    "@smithy/types": "^4.19.0",
+    "typebox": "^1.3.37"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "name": "expiryradar",
+  "version": "0.0.0-set-by-release",
+  "description": "What expires in your AWS account, and when: certificates, end of support, reservations, keys and domains. Read-only.",
+  "keywords": [
+    "aws",
+    "expiry",
+    "certificates",
+    "tls",
+    "end-of-life",
+    "eks",
+    "rds",
+    "lambda",
+    "cli"
+  ],
+  "homepage": "https://github.com/iscaledev/expiryradar#readme",
+  "bugs": "https://github.com/iscaledev/expiryradar/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/iscaledev/expiryradar.git"
+  },
+  "license": "Apache-2.0",
+  "type": "module",
+  "bin": {
+    "expiryradar": "expiryradar.js"
+  },
+  "files": [
+    "expiryradar.js",
+    "expiryradar.js.LEGAL.txt",
+    "NOTICE"
+  ],
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "expiryradar-source",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.11.2",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "bundle": "pnpm --filter ./apps/cli bundle && pnpm --filter ./apps/cli bundle:sea"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "esbuild": "^0.28.2",
+    "postject": "1.0.0-alpha.6",
+    "typescript": "~6.0.3"
+  }
+}

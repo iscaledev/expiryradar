@@ -1,0 +1,29 @@
+{
+  "datasetVersion": "2026-10-24",
+  "records": [
+    {
+      "product": "elasticache-redis",
+      "cycle": "4",
+      "standardSupportEnd": "2026-01-31",
+      "extendedSupportEnd": "2029-01-31",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/extended-support-versions.html",
+      "verifiedAt": "2026-10-24"
+    },
+    {
+      "product": "elasticache-redis",
+      "cycle": "5",
+      "standardSupportEnd": "2026-01-31",
+      "extendedSupportEnd": "2029-01-31",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/extended-support-versions.html",
+      "verifiedAt": "2026-10-24"
+    },
+    {
+      "product": "elasticache-redis",
+      "cycle": "6",
+      "standardSupportEnd": "2027-01-31",
+      "extendedSupportEnd": "2030-01-31",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/extended-support-versions.html",
+      "verifiedAt": "2026-10-24"
+    }
+  ]
+}

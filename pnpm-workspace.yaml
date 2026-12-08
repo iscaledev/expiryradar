@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+  - packages/*
+
+# Reviewed dependency build scripts. esbuild verifies its platform binary.
+allowBuilds:
+  esbuild: true

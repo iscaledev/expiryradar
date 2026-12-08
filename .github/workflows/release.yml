@@ -1,0 +1,178 @@
+name: Release
+
+# A v* tag, pushed with the release commit: tests, then the GitHub Release with binaries,
+# then npm (trusted publishing; npm adds provenance while the repository is public), ghcr.io
+# and the Homebrew tap.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Tag matches apps/cli/package.json
+        run: test "v$(node -p "require('./apps/cli/package.json').version")" = "$GITHUB_REF_NAME"
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm --filter ./apps/cli bundle
+      - run: node apps/cli/dist/expiryradar.js --help
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: bundle
+          path: apps/cli/dist/expiryradar.js*
+          if-no-files-found: error
+
+  # Node single executable applications, each built on its own platform with Node 24.
+  binary:
+    needs: build
+    strategy:
+      matrix:
+        include:
+          - { runner: macos-15, target: darwin-arm64 }
+          - { runner: macos-15-intel, target: darwin-x64 }
+          - { runner: ubuntu-24.04, target: linux-x64 }
+          - { runner: ubuntu-24.04-arm, target: linux-arm64 }
+          - { runner: windows-2025, target: win-x64, ext: .exe }
+    runs-on: ${{ matrix.runner }}
+    defaults:
+      run:
+        shell: bash
+    env:
+      OUT: dist/expiryradar-${{ matrix.target }}${{ matrix.ext }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter ./apps/cli bundle:sea
+      - run: mkdir -p dist && node --experimental-sea-config sea-config.json
+      - name: Inject into a copy of node
+        run: |
+          cp "$(command -v node)" "$OUT"
+          fuse=NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2
+          if [ "$RUNNER_OS" = macOS ]; then
+            codesign --remove-signature "$OUT"
+            pnpm exec postject "$OUT" NODE_SEA_BLOB dist/sea-prep.blob --sentinel-fuse "$fuse" --macho-segment-name NODE_SEA
+            codesign --sign - "$OUT" # ad hoc: Apple silicon runs nothing unsigned
+          else
+            pnpm exec postject "$OUT" NODE_SEA_BLOB dist/sea-prep.blob --sentinel-fuse "$fuse"
+          fi
+      - run: '"$OUT" --help'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: binary-${{ matrix.target }}
+          path: ${{ env.OUT }}
+          if-no-files-found: error
+
+  release:
+    needs: binary
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: binary-*
+          merge-multiple: true
+          path: dist
+      - run: cd dist && sha256sum expiryradar-* > SHA256SUMS && cat SHA256SUMS
+      - run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  npm:
+    needs: release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      id-token: write # trusted publishing and provenance
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: bundle
+          path: npm
+      - run: cp README.md LICENSE NOTICE npm/
+      - working-directory: npm
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          # 0.1.0 was published by hand (trusted publishing needs an existing package); a re-run
+          # of a release that got past npm also lands here.
+          if npm view "expiryradar@$v" version >/dev/null 2>&1; then
+            echo "expiryradar@$v is already on npm"
+          else
+            npm pkg set version="$v"
+            npm publish --access public
+          fi
+
+  docker:
+    needs: release
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: bundle
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ github.token }}
+      - id: v
+        run: echo "version=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+      - uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          platforms: linux/amd64,linux/arm64
+          push: true
+          tags: |
+            ghcr.io/iscaledev/expiryradar:${{ steps.v.outputs.version }}
+            ghcr.io/iscaledev/expiryradar:latest
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.licenses=Apache-2.0
+            org.opencontainers.image.version=${{ steps.v.outputs.version }}
+
+  homebrew:
+    needs: release
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: iscaledev/homebrew-tap
+          ssh-key: ${{ secrets.HOMEBREW_TAP_DEPLOY_KEY }} # write access to homebrew-tap only
+          path: tap
+      - run: gh release download "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --pattern SHA256SUMS
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: |
+          mkdir -p tap/Formula
+          node .github/formula.mjs "${GITHUB_REF_NAME#v}" SHA256SUMS > tap/Formula/expiryradar.rb
+          cd tap
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Formula/expiryradar.rb
+          git commit -m "expiryradar ${GITHUB_REF_NAME#v}"
+          git push

@@ -1,0 +1,181 @@
+{
+  "datasetVersion": "2026-11-20",
+  "records": [
+    {
+      "product": "postgres",
+      "cycle": "18",
+      "standardSupportEnd": "2031-02-28",
+      "extendedSupportEnd": "2034-02-28",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+      "verifiedAt": "2026-10-16"
+    },
+    {
+      "product": "postgres",
+      "cycle": "17",
+      "standardSupportEnd": "2030-02-28",
+      "extendedSupportEnd": "2033-02-28",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+      "verifiedAt": "2026-10-16"
+    },
+    {
+      "product": "postgres",
+      "cycle": "16",
+      "standardSupportEnd": "2029-02-28",
+      "extendedSupportEnd": "2032-02-29",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+      "verifiedAt": "2026-10-16"
+    },
+    {
+      "product": "postgres",
+      "cycle": "15",
+      "standardSupportEnd": "2028-02-29",
+      "extendedSupportEnd": "2031-02-28",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+      "verifiedAt": "2026-10-16"
+    },
+    {
+      "product": "postgres",
+      "cycle": "14",
+      "standardSupportEnd": "2027-02-28",
+      "extendedSupportEnd": "2030-02-28",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+      "verifiedAt": "2026-10-16"
+    },
+    {
+      "product": "postgres",
+      "cycle": "13",
+      "standardSupportEnd": "2026-02-28",
+      "extendedSupportEnd": "2029-02-28",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+      "verifiedAt": "2026-10-16"
+    },
+    {
+      "product": "postgres",
+      "cycle": "12",
+      "standardSupportEnd": "2025-02-28",
+      "extendedSupportEnd": "2028-02-29",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+      "verifiedAt": "2026-10-16"
+    },
+    {
+      "product": "postgres",
+      "cycle": "11",
+      "standardSupportEnd": "2024-02-29",
+      "extendedSupportEnd": "2027-03-31",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+      "verifiedAt": "2026-10-16"
+    },
+    {
+      "product": "aurora-postgresql",
+      "cycle": "18",
+      "standardSupportEnd": "2031-02-28",
+      "extendedSupportEnd": "2034-02-28",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+      "verifiedAt": "2026-10-16"
+    },
+    {
+      "product": "aurora-postgresql",
+      "cycle": "17",
+      "standardSupportEnd": "2030-02-28",
+      "extendedSupportEnd": "2033-02-28",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+      "verifiedAt": "2026-10-16"
+    },
+    {
+      "product": "aurora-postgresql",
+      "cycle": "16",
+      "standardSupportEnd": "2029-02-28",
+      "extendedSupportEnd": "2032-02-28",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+      "verifiedAt": "2026-10-16"
+    },
+    {
+      "product": "aurora-postgresql",
+      "cycle": "15",
+      "standardSupportEnd": "2028-02-29",
+      "extendedSupportEnd": "2031-02-28",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+      "verifiedAt": "2026-10-16"
+    },
+    {
+      "product": "aurora-postgresql",
+      "cycle": "14",
+      "standardSupportEnd": "2027-02-28",
+      "extendedSupportEnd": "2030-02-28",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+      "verifiedAt": "2026-10-16"
+    },
+    {
+      "product": "aurora-postgresql",
+      "cycle": "13",
+      "standardSupportEnd": "2026-02-28",
+      "extendedSupportEnd": "2029-02-28",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+      "verifiedAt": "2026-10-16"
+    },
+    {
+      "product": "aurora-postgresql",
+      "cycle": "12",
+      "standardSupportEnd": "2025-02-28",
+      "extendedSupportEnd": "2028-02-29",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+      "verifiedAt": "2026-10-16"
+    },
+    {
+      "product": "aurora-postgresql",
+      "cycle": "11",
+      "standardSupportEnd": "2024-02-29",
+      "extendedSupportEnd": "2027-03-31",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+      "verifiedAt": "2026-10-16"
+    },
+    {
+      "product": "mysql",
+      "cycle": "9.7",
+      "standardSupportEnd": "2031-07-31",
+      "extendedSupportEnd": "2034-07-31",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
+      "verifiedAt": "2026-11-20"
+    },
+    {
+      "product": "mysql",
+      "cycle": "8.4",
+      "standardSupportEnd": "2029-07-31",
+      "extendedSupportEnd": "2032-07-31",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
+      "verifiedAt": "2026-10-16"
+    },
+    {
+      "product": "mysql",
+      "cycle": "8.0",
+      "standardSupportEnd": "2026-07-31",
+      "extendedSupportEnd": "2029-07-31",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
+      "verifiedAt": "2026-10-16"
+    },
+    {
+      "product": "mysql",
+      "cycle": "5.7",
+      "standardSupportEnd": "2024-02-29",
+      "extendedSupportEnd": "2029-06-30",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
+      "verifiedAt": "2026-10-16"
+    },
+    {
+      "product": "aurora-mysql",
+      "cycle": "8.0",
+      "standardSupportEnd": "2028-04-30",
+      "extendedSupportEnd": "2029-07-31",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html",
+      "verifiedAt": "2026-10-16"
+    },
+    {
+      "product": "aurora-mysql",
+      "cycle": "5.7",
+      "standardSupportEnd": "2024-10-31",
+      "extendedSupportEnd": "2029-06-30",
+      "sourceUrl": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html",
+      "verifiedAt": "2026-10-16"
+    }
+  ]
+}

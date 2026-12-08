@@ -1,0 +1,27 @@
+{
+  "name": "@expiry-radar/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "expiryradar": "src/main.ts"
+  },
+  "scripts": {
+    "start": "node src/main.ts",
+    "bundle": "esbuild src/main.ts --bundle --platform=node --format=esm --target=node22 --outfile=dist/expiryradar.js --legal-comments=linked --banner:js=\"import{createRequire}from'node:module';const require=createRequire(import.meta.url);\"",
+    "bundle:sea": "esbuild src/main.ts --bundle --platform=node --format=cjs --target=node24 --outfile=dist/expiryradar.cjs --legal-comments=linked",
+    "typecheck": "tsc -p .",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@aws-sdk/client-ec2": "^3.1152.0",
+    "@aws-sdk/client-sts": "^3.1152.0",
+    "@expiry-radar/core": "workspace:*",
+    "@expiry-radar/lifecycle-data": "workspace:*",
+    "@expiry-radar/module-expiry": "workspace:*",
+    "typebox": "^1.3.37"
+  },
+  "devDependencies": {
+    "vitest": "^5.0.4"
+  }
+}

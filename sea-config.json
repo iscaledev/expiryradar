@@ -1,0 +1,6 @@
+{
+  "main": "apps/cli/dist/expiryradar.cjs",
+  "output": "dist/sea-prep.blob",
+  "disableExperimentalSEAWarning": true,
+  "useCodeCache": false
+}
