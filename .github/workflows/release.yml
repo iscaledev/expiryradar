@@ -33,14 +33,14 @@ jobs:
           path: apps/cli/dist/expiryradar.js*
           if-no-files-found: error
 
-  # Node single executable applications, each built on its own platform with Node 24.
+  # Node single executable applications, each built on its own platform with Node 24. No Intel
+  # Mac binary (its runners queue for long): there Homebrew installs the npm package.
   binary:
     needs: build
     strategy:
       matrix:
         include:
           - { runner: macos-15, target: darwin-arm64 }
-          - { runner: macos-15-intel, target: darwin-x64 }
           - { runner: ubuntu-24.04, target: linux-x64 }
           - { runner: ubuntu-24.04-arm, target: linux-arm64 }
           - { runner: windows-2025, target: win-x64, ext: .exe }
@@ -155,7 +155,7 @@ jobs:
             org.opencontainers.image.version=${{ steps.v.outputs.version }}
 
   homebrew:
-    needs: release
+    needs: [release, npm]
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -168,8 +168,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
       - run: |
+          v="${GITHUB_REF_NAME#v}"
+          npm_sha=$(curl -fsSL "https://registry.npmjs.org/expiryradar/-/expiryradar-$v.tgz" | sha256sum | cut -d' ' -f1)
           mkdir -p tap/Formula
-          node .github/formula.mjs "${GITHUB_REF_NAME#v}" SHA256SUMS > tap/Formula/expiryradar.rb
+          node .github/formula.mjs "$v" SHA256SUMS "$npm_sha" > tap/Formula/expiryradar.rb
           cd tap
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

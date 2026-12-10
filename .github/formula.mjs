@@ -1,10 +1,15 @@
 // Prints Formula/expiryradar.rb for iscaledev/homebrew-tap from a release's SHA256SUMS.
-// Usage: node .github/formula.mjs <version> <SHA256SUMS>
+// Usage: node .github/formula.mjs <version> <SHA256SUMS> <sha256 of the npm tarball>
 import { readFileSync } from 'node:fs';
 
-const [version, sumsFile] = process.argv.slice(2);
-if (!version || !sumsFile || !/^\d+\.\d+\.\d+$/.test(version)) {
-  console.error('usage: node .github/formula.mjs <x.y.z> <SHA256SUMS>');
+const [version, sumsFile, npmSha] = process.argv.slice(2);
+if (
+  !version ||
+  !sumsFile ||
+  !/^\d+\.\d+\.\d+$/.test(version) ||
+  !/^[0-9a-f]{64}$/.test(npmSha ?? '')
+) {
+  console.error('usage: node .github/formula.mjs <x.y.z> <SHA256SUMS> <npm-tarball-sha256>');
   process.exit(2);
 }
 const sums = new Map(
@@ -35,8 +40,11 @@ class Expiryradar < Formula
     on_arm do
 ${binary('darwin-arm64')}
     end
+    # No Intel Mac binary: the npm package on Homebrew's node.
     on_intel do
-${binary('darwin-x64')}
+      url "https://registry.npmjs.org/expiryradar/-/expiryradar-${version}.tgz"
+      sha256 "${npmSha}"
+      depends_on "node"
     end
   end
 
@@ -50,7 +58,12 @@ ${binary('linux-x64')}
   end
 
   def install
-    bin.install Dir["expiryradar-*"].first => "expiryradar"
+    if File.exist?("package.json")
+      system "npm", "install", *std_npm_args
+      bin.install_symlink libexec.glob("bin/*")
+    else
+      bin.install Dir["expiryradar-*"].first => "expiryradar"
+    end
   end
 
   test do
