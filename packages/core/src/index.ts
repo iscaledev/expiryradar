@@ -178,11 +178,12 @@ export interface CollectorRun {
 /**
  * Runs collectors with bounded concurrency. A failing collector (AccessDenied, throttling,
  * a bug) yields a failed run and never fails the scan. Drafts of failed runs are dropped, so
- * nothing gets auto-resolved on partial data.
+ * nothing gets auto-resolved on partial data. `onRun` sees each run as it finishes.
  */
 export async function runCollectors(
   tasks: readonly { collector: Collector; ctx: CollectContext; region: string | null }[],
   concurrency = 4,
+  onRun?: (run: CollectorRun) => void,
 ): Promise<CollectorRun[]> {
   const results: CollectorRun[] = new Array<CollectorRun>(tasks.length);
   let next = 0;
@@ -193,6 +194,7 @@ export async function runCollectors(
       if (!t) break;
       const started = Date.now();
       const base = { collectorId: t.collector.id, region: t.region };
+      let run: CollectorRun;
       try {
         const drafts: FindingDraft[] = [];
         for await (const d of t.collector.collect(t.ctx)) {
@@ -204,11 +206,11 @@ export async function runCollectors(
           }
           drafts.push(d);
         }
-        results[i] = { ...base, status: 'succeeded', durationMs: Date.now() - started, drafts };
+        run = { ...base, status: 'succeeded', durationMs: Date.now() - started, drafts };
       } catch (err) {
         const invalid = (err as { name?: string }).name === 'InvalidDetails';
         const c = classifyAwsError(err);
-        results[i] = {
+        run = {
           ...base,
           status: 'failed',
           errorKind: invalid ? 'invalid_details' : c.kind,
@@ -217,6 +219,8 @@ export async function runCollectors(
           drafts: [],
         };
       }
+      results[i] = run;
+      onRun?.(run);
     }
   };
   await Promise.all(Array.from({ length: Math.min(concurrency, tasks.length) }, worker));

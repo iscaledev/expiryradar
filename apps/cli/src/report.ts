@@ -82,19 +82,7 @@ export function buildReport(input: {
       details: d.details,
     }))
     .sort((a, b) => rank(b.severity) - rank(a.severity) || (a.daysLeft ?? 0) - (b.daysLeft ?? 0));
-  const checks = runs.map((r) => ({
-    check: r.collectorId,
-    region: r.region,
-    status:
-      r.status === 'succeeded' || r.errorKind === 'not_available'
-        ? ('ok' as const)
-        : r.errorKind === 'access_denied'
-          ? ('no_access' as const)
-          : ('error' as const),
-    ...(r.status === 'failed' && r.errorKind !== 'not_available' && r.errorKind !== 'access_denied'
-      ? { error: r.errorCode ?? r.errorKind ?? 'error' }
-      : {}),
-  }));
+  const checks = runs.map(toCheck);
   const denied = new Set(checks.filter((c) => c.status === 'no_access').map((c) => c.check));
   const missingPermissions = [
     ...new Set(input.collectors.filter((c) => denied.has(c.id)).flatMap((c) => c.permissions)),
@@ -115,6 +103,23 @@ export function buildReport(input: {
   };
 }
 
+/** A run as the report shows it; a service absent from a region counts as ok. */
+export function toCheck(r: CollectorRun): Report['checks'][number] {
+  return {
+    check: r.collectorId,
+    region: r.region,
+    status:
+      r.status === 'succeeded' || r.errorKind === 'not_available'
+        ? 'ok'
+        : r.errorKind === 'access_denied'
+          ? 'no_access'
+          : 'error',
+    ...(r.status === 'failed' && r.errorKind !== 'not_available' && r.errorKind !== 'access_denied'
+      ? { error: r.errorCode ?? r.errorKind ?? 'error' }
+      : {}),
+  };
+}
+
 /** 1: something at or above --fail-on; 2: a check errored (a CI gate must not pass blind); 0: clean. */
 export function exitCode(r: Report) {
   if (r.findings.some((f) => rank(f.severity) >= rank(r.failOn))) return 1;
@@ -130,15 +135,13 @@ const SEVERITY_STYLE: Record<Severity, Style> = {
   info: 'gray',
 };
 
-/** Human output. styleText drops colour by itself off a TTY and with NO_COLOR. */
-export function renderText(r: Report, opts: { quiet: boolean }) {
-  const paint = (s: Style, t: string) => styleText(s, t);
-  const lines: string[] = [];
-  const where = r.account ? `AWS account ${r.account} · ${String(r.regions.length)} regions` : '';
-  if (where) lines.push(paint('bold', `Expiry Radar · ${where}`), '');
+const paint = (s: Style, t: string) => styleText(s, t);
 
+/** One line per check: ✓, – no access in <regions>, or ✗ <errors>. Also the live progress. */
+export function checkLines(checks: readonly Report['checks'][number][]) {
+  const lines: string[] = [];
   const byCheck = new Map<string, { ok: number; noAccess: string[]; errors: string[] }>();
-  for (const c of r.checks) {
+  for (const c of checks) {
     const e = byCheck.get(c.check) ?? { ok: 0, noAccess: [], errors: [] };
     if (c.status === 'ok') e.ok++;
     else if (c.status === 'no_access') e.noAccess.push(c.region ?? 'global');
@@ -151,8 +154,15 @@ export function renderText(r: Report, opts: { quiet: boolean }) {
       lines.push(paint('gray', `– ${check}  no access in ${e.noAccess.join(', ')}`));
     else lines.push(paint('green', `✓ ${check}`));
   }
+  return lines;
+}
 
-  lines.push('');
+/** Human output. styleText drops colour by itself off a TTY and with NO_COLOR. */
+export function renderText(r: Report, opts: { quiet: boolean }) {
+  const lines: string[] = [];
+  const where = r.account ? `AWS account ${r.account} · ${String(r.regions.length)} regions` : '';
+  if (where) lines.push(paint('bold', `Expiry Radar · ${where}`), '');
+  lines.push(...checkLines(r.checks), '');
   if (!r.findings.length)
     lines.push(paint('green', `✓ Nothing expires in the next ${String(r.days)} days.`));
   for (const f of r.findings) {

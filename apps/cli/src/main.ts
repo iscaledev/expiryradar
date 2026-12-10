@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { parseArgs } from 'node:util';
+import { parseArgs, styleText } from 'node:util';
 import { DescribeRegionsCommand, EC2Client } from '@aws-sdk/client-ec2';
 import { GetCallerIdentityCommand, STSClient } from '@aws-sdk/client-sts';
 import {
@@ -20,7 +20,8 @@ import {
 } from '@expiry-radar/module-expiry';
 import pkg from '../package.json' with { type: 'json' };
 import { loadLifecycle } from './lifecycle.ts';
-import { buildReport, exitCode, renderText } from './report.ts';
+import { createProgress, type Progress } from './progress.ts';
+import { buildReport, checkLines, exitCode, renderText, toCheck } from './report.ts';
 
 const HELP = `expiryradar ${pkg.version}: what expires in your AWS account, and when.
 
@@ -36,6 +37,7 @@ Usage:
   --json                machine-readable output ("schema": 1)
   --quiet               no link to expiry-radar.com
   --offline             no request to expiry-radar.com: use the end-of-support data built into this release
+  --no-progress         no live progress on the terminal (it is never shown off a terminal)
   -h, --help            this help
 
 Exit codes: 0 nothing found, 1 found at or above --fail-on, 2 a check or the run failed.
@@ -61,6 +63,7 @@ async function main(): Promise<number> {
       json: { type: 'boolean', default: false },
       quiet: { type: 'boolean', default: false },
       offline: { type: 'boolean', default: false },
+      'no-progress': { type: 'boolean', default: false },
       help: { type: 'boolean', short: 'h', default: false },
     },
   });
@@ -83,12 +86,25 @@ async function main(): Promise<number> {
   const targets = command === 'scan' ? [] : parseTargets(command, args);
 
   const now = new Date();
-  // Before any collector runs: they read end-of-support dates from it.
-  const lifecycle = await loadLifecycle({ offline: values.offline, version: pkg.version });
-  const scanned =
-    command === 'scan'
-      ? await scanAws(values.profile, values.regions, now)
-      : await scanTargets(command, targets, now);
+  // On stderr, so stdout (the report, --json) never depends on it.
+  const live = command === 'scan' && process.stderr.isTTY && !values['no-progress'];
+  const progress = createProgress(live ? process.stderr : null);
+  let lifecycle, scanned;
+  try {
+    // Before any collector runs: they read end-of-support dates from it.
+    lifecycle = await loadLifecycle({ offline: values.offline, version: pkg.version });
+    progress.note(
+      styleText('green', `✓ End-of-support data ${lifecycle.datasetVersion} (${lifecycle.source})`),
+    );
+    scanned =
+      command === 'scan'
+        ? await scanAws(values.profile, values.regions, now, progress)
+        : await scanTargets(command, targets, now);
+  } catch (err) {
+    progress.stop();
+    throw err;
+  }
+  progress.clear();
 
   const report = buildReport({ ...scanned, now, days, failOn, version: pkg.version, lifecycle });
   console.log(
@@ -101,6 +117,7 @@ async function scanAws(
   profile: string | undefined,
   regionList: string | undefined,
   now: Date,
+  progress: Progress,
 ): Promise<Scanned> {
   const only = regionList
     ?.split(',')
@@ -121,26 +138,47 @@ async function scanAws(
     .flatMap((r) => (r.RegionName ? [r.RegionName] : []))
     .filter((r) => !only || only.includes(r))
     .sort();
+  progress.note(
+    styleText('green', `✓ AWS account ${accountId} · ${String(regions.length)} regions`),
+  );
 
   const base = { now, settings: DEFAULT_SETTINGS };
   // Regional checks in the chosen regions; global ones (IAM, Route 53 Domains, Savings Plans)
   // always, once, in their home region.
   const global = awsCollectors.filter((c) => !c.regional);
   const homes = new Set(global.map((c) => c.homeRegion ?? 'us-east-1'));
+  // Owner tags are best effort, as in the product; one call per region, all at once.
+  const contexts = new Map<string, CollectContext>(
+    await Promise.all(
+      [...new Set([...regions, ...homes])].map(async (r) => {
+        const aws = { accountId, region: r, credentials };
+        const index = await ownerIndex(aws, DEFAULT_SETTINGS.ownerTagKeys).catch(() => undefined);
+        return [r, { ...base, aws: { ...aws, ownerIndex: index } }] as const;
+      }),
+    ),
+  );
+  // Check by check, so each one finishes in every region early and shows up as the scan goes.
   const tasks: { collector: Collector; ctx: CollectContext; region: string }[] = [];
-  for (const r of [...new Set([...regions, ...homes])]) {
-    const aws = { accountId, region: r, credentials };
-    // Owner tags are best effort, as in the product.
-    const index = await ownerIndex(aws, DEFAULT_SETTINGS.ownerTagKeys).catch(() => undefined);
-    const ctx = { ...base, aws: { ...aws, ownerIndex: index } };
-    for (const collector of awsCollectors) {
+  for (const collector of awsCollectors) {
+    for (const [r, ctx] of contexts) {
       const runsHere = collector.regional
         ? regions.includes(r)
         : (collector.homeRegion ?? 'us-east-1') === r;
       if (runsHere) tasks.push({ collector, ctx, region: r });
     }
   }
-  const runs = await runCollectors(tasks, 8);
+  const finished = new Map<string, CollectorRun[]>();
+  const pending = new Map<string, number>();
+  for (const t of tasks) pending.set(t.collector.id, (pending.get(t.collector.id) ?? 0) + 1);
+  progress.start(tasks.length);
+  const runs = await runCollectors(tasks, 8, (run) => {
+    progress.tick();
+    const done = [...(finished.get(run.collectorId) ?? []), run];
+    finished.set(run.collectorId, done);
+    if (done.length === pending.get(run.collectorId)) {
+      for (const line of checkLines(done.map(toCheck))) progress.note(line);
+    }
+  });
   return { runs, collectors: awsCollectors, account: accountId, regions };
 }
 

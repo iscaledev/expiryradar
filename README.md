@@ -57,6 +57,7 @@ What it checks: ACM certificates; Route 53 Domains registrations; IAM access key
 | `--json`               | machine-readable output                                                             |
 | `--quiet`              | no link to expiry-radar.com                                                         |
 | `--offline`            | no request to expiry-radar.com; use the end-of-support data built into this release |
+| `--no-progress`        | no live progress (shown only on a terminal, on stderr)                              |
 
 Exit codes: `0` nothing at or above `--fail-on`, `1` found, `2` a check or the run failed.
 

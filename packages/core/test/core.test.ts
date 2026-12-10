@@ -100,37 +100,43 @@ describe('runCollectors', () => {
     collect,
   });
 
-  it('isolates failures per collector and region; never throws', async () => {
-    const runs = await runCollectors([
-      {
-        collector: collector('ok', async function* () {
-          yield draft('a');
-          yield draft('b');
-        }),
-        ctx,
-        region: 'eu-north-1',
-      },
-      {
-        collector: collector('denied', async function* () {
-          yield* [];
-          throw Object.assign(new Error('x'), { name: 'AccessDeniedException' });
-        }),
-        ctx,
-        region: 'eu-north-1',
-      },
-      {
-        collector: collector('buggy', async function* () {
-          yield { ...draft('c'), details: { n: 'not a number', extra: true } };
-        }),
-        ctx,
-        region: null,
-      },
-    ]);
+  it('isolates failures per collector and region; never throws; reports each run', async () => {
+    const seen: string[] = [];
+    const runs = await runCollectors(
+      [
+        {
+          collector: collector('ok', async function* () {
+            yield draft('a');
+            yield draft('b');
+          }),
+          ctx,
+          region: 'eu-north-1',
+        },
+        {
+          collector: collector('denied', async function* () {
+            yield* [];
+            throw Object.assign(new Error('x'), { name: 'AccessDeniedException' });
+          }),
+          ctx,
+          region: 'eu-north-1',
+        },
+        {
+          collector: collector('buggy', async function* () {
+            yield { ...draft('c'), details: { n: 'not a number', extra: true } };
+          }),
+          ctx,
+          region: null,
+        },
+      ],
+      4,
+      (run) => seen.push(`${run.collectorId}:${run.status}`),
+    );
     expect(runs.map((r) => [r.collectorId, r.status, r.errorKind, r.drafts.length])).toEqual([
       ['ok', 'succeeded', undefined, 2],
       ['denied', 'failed', 'access_denied', 0],
       ['buggy', 'failed', 'invalid_details', 0],
     ]);
+    expect(seen.sort()).toEqual(['buggy:failed', 'denied:failed', 'ok:succeeded']);
   });
 
   it('respects the concurrency limit', async () => {
