@@ -28,6 +28,12 @@ const binary = (target) => {
   if (!hash) throw new Error(`${file} is not in ${sumsFile}`);
   return `      url "${base}/${file}"\n      sha256 "${hash}"`;
 };
+// The npm package on Homebrew's node.
+const npm = `      url "https://registry.npmjs.org/expiryradar/-/expiryradar-${version}.tgz"
+      sha256 "${npmSha}"
+      depends_on "node"`;
+// A release can lack darwin-arm64 (GitHub had no Apple silicon runner for it): npm there too.
+const macArm = sums.has('expiryradar-darwin-arm64') ? binary('darwin-arm64') : npm;
 
 process.stdout.write(`# Written by the expiryradar release workflow; edits here are overwritten.
 class Expiryradar < Formula
@@ -38,13 +44,11 @@ class Expiryradar < Formula
 
   on_macos do
     on_arm do
-${binary('darwin-arm64')}
+${macArm}
     end
-    # No Intel Mac binary: the npm package on Homebrew's node.
+    # No Intel Mac binary.
     on_intel do
-      url "https://registry.npmjs.org/expiryradar/-/expiryradar-${version}.tgz"
-      sha256 "${npmSha}"
-      depends_on "node"
+${npm}
     end
   end
 

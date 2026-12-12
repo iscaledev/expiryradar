@@ -16,7 +16,7 @@ brew install iscaledev/tap/expiryradar   # macOS and Linux
 npm install -g expiryradar               # Node 22+
 ```
 
-Or a single binary from [Releases](https://github.com/iscaledev/expiryradar/releases) (macOS on Apple silicon, Linux x64 and arm64, Windows x64, with `SHA256SUMS`), for example on Linux:
+Or a single binary from [Releases](https://github.com/iscaledev/expiryradar/releases) (Linux x64 and arm64, Windows x64 and, when GitHub had a runner for it, macOS on Apple silicon, with `SHA256SUMS`), for example on Linux:
 
 ```sh
 curl -fsSLo expiryradar https://github.com/iscaledev/expiryradar/releases/latest/download/expiryradar-linux-x64
