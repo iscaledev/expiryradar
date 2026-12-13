@@ -33,14 +33,14 @@ jobs:
           path: apps/cli/dist/expiryradar.js*
           if-no-files-found: error
 
-  # Node single executable applications, each built on its own platform with Node 24. No Intel
-  # Mac binary (its runners queue for long): there Homebrew installs the npm package.
+  # Node single executable applications, each built on its own platform with Node 24. No Mac
+  # binary (GitHub's macOS runners often never pick the job up): Homebrew installs the npm
+  # package there.
   binary:
     needs: build
     strategy:
       matrix:
         include:
-          - { runner: macos-15, target: darwin-arm64 }
           - { runner: ubuntu-24.04, target: linux-x64 }
           - { runner: ubuntu-24.04-arm, target: linux-arm64 }
           - { runner: windows-2025, target: win-x64, ext: .exe }
@@ -63,14 +63,7 @@ jobs:
       - name: Inject into a copy of node
         run: |
           cp "$(command -v node)" "$OUT"
-          fuse=NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2
-          if [ "$RUNNER_OS" = macOS ]; then
-            codesign --remove-signature "$OUT"
-            pnpm exec postject "$OUT" NODE_SEA_BLOB dist/sea-prep.blob --sentinel-fuse "$fuse" --macho-segment-name NODE_SEA
-            codesign --sign - "$OUT" # ad hoc: Apple silicon runs nothing unsigned
-          else
-            pnpm exec postject "$OUT" NODE_SEA_BLOB dist/sea-prep.blob --sentinel-fuse "$fuse"
-          fi
+          pnpm exec postject "$OUT" NODE_SEA_BLOB dist/sea-prep.blob --sentinel-fuse NODE_SEA_FUSE_fce680ab2cc467b6e072b8b5df1996b2
       - run: '"$OUT" --help'
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -78,12 +71,8 @@ jobs:
           path: ${{ env.OUT }}
           if-no-files-found: error
 
-  # Also without darwin-arm64: GitHub often has no Apple silicon runner for that job (December
-  # 2026), and then Homebrew installs the npm package on every Mac. The jobs below check
-  # release's result themselves, because by default a failed binary job would skip them too.
   release:
     needs: binary
-    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -93,10 +82,8 @@ jobs:
           pattern: binary-*
           merge-multiple: true
           path: dist
-      - name: Every binary but darwin-arm64 is required
-        run: ls dist/expiryradar-linux-x64 dist/expiryradar-linux-arm64 dist/expiryradar-win-x64.exe
       - run: cd dist && sha256sum expiryradar-* > SHA256SUMS && cat SHA256SUMS
-      # A re-run (say, once darwin-arm64 got a runner) adds to the release it made before.
+      # A re-run adds to the release it made before.
       - run: |
           if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release upload "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --clobber
@@ -108,7 +95,6 @@ jobs:
 
   npm:
     needs: release
-    if: ${{ !cancelled() && needs.release.result == 'success' }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -137,7 +123,6 @@ jobs:
 
   docker:
     needs: release
-    if: ${{ !cancelled() && needs.release.result == 'success' }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read
@@ -170,7 +155,6 @@ jobs:
 
   homebrew:
     needs: [release, npm]
-    if: ${{ !cancelled() && needs.release.result == 'success' && needs.npm.result == 'success' }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
