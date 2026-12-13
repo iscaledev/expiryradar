@@ -96,7 +96,13 @@ jobs:
       - name: Every binary but darwin-arm64 is required
         run: ls dist/expiryradar-linux-x64 dist/expiryradar-linux-arm64 dist/expiryradar-win-x64.exe
       - run: cd dist && sha256sum expiryradar-* > SHA256SUMS && cat SHA256SUMS
-      - run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
+      # A re-run (say, once darwin-arm64 got a runner) adds to the release it made before.
+      - run: |
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes --verify-tag
+          fi
         env:
           GH_TOKEN: ${{ github.token }}
 
@@ -178,12 +184,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
       - run: |
           v="${GITHUB_REF_NAME#v}"
-          npm_sha=$(curl -fsSL "https://registry.npmjs.org/expiryradar/-/expiryradar-$v.tgz" | sha256sum | cut -d' ' -f1)
+          # A fresh npm publish takes minutes to be served (404 until then); a failed download
+          # must stop here, not become the hash of nothing.
+          curl -fsSL --retry 20 --retry-delay 30 --retry-all-errors -o npm.tgz "https://registry.npmjs.org/expiryradar/-/expiryradar-$v.tgz"
+          npm_sha=$(sha256sum npm.tgz | cut -d' ' -f1)
           mkdir -p tap/Formula
           node .github/formula.mjs "$v" SHA256SUMS "$npm_sha" > tap/Formula/expiryradar.rb
           cd tap
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add Formula/expiryradar.rb
+          git diff --cached --quiet && exit 0 # a re-run that changed nothing
           git commit -m "expiryradar ${GITHUB_REF_NAME#v}"
           git push
