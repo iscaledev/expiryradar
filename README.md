@@ -2,6 +2,8 @@
 
 What expires in your AWS account, and when: certificates, end of support, reservations, keys and domains. One read-only command, no sign-up.
 
+![expiryradar scanning an AWS account](https://raw.githubusercontent.com/iscaledev/expiryradar/main/demo.gif)
+
 ```console
 $ expiryradar tls example.com
 ✓ ext.tls.endpoint
